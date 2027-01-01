@@ -1,9 +1,9 @@
 const $=s=>document.querySelector(s),clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 /* The logo in white, then leaves, ice, stone, a balloon and fur. They are renders of our own 3D model:
-   `-w` is for computers and `-p`, smaller, for phones. Each one loads just before its turn. */
-const tall=()=>innerWidth<821,pic=n=>{const s={};const get=()=>{const q=tall()?'p':'w';if(!s[q]){s[q]=new Image();s[q].src=`logo/${n}-${q}.webp`}return s[q]};return{img:get,ready:()=>{const i=s[tall()?'p':'w'];return i&&i.complete&&i.naturalWidth>0},load:f=>{const i=get();if(f)i.decode().then(f,()=>{})},draw:(x,W)=>place(x,W,get())}};
+   `-wide` is for computers and `-phone`, smaller, for phones. Each one loads just before its turn. */
+const tall=()=>innerWidth<821,pic=n=>{const s={};const get=()=>{const q=tall()?'phone':'wide';if(!s[q]){s[q]=new Image();s[q].src=`logo/${n}-${q}.webp`}return s[q]};return{img:get,ready:()=>{const i=s[tall()?'phone':'wide'];return i&&i.complete&&i.naturalWidth>0},load:f=>{const i=get();if(f)i.decode().then(f,()=>{})},draw:(x,W)=>place(x,W,get())}};
 const place=(x,W,i)=>{if(!i.naturalWidth)return;const phone=tall(),pad=parseFloat(getComputedStyle($('#head')).paddingLeft),top=$('#head').offsetHeight+(phone?8:0),foot=$('#top h1').offsetTop-(phone?26:Math.max(24,innerHeight*.045)),free=foot-top,LH=341;
-  let u=(W-2*pad)/946,sy=clamp(free/(LH*u),.82,1.14);if(LH*u*sy>free)u=free/(LH*sy);const w=946*u,h=LH*u*sy;x.drawImage(i,(W-w)/2-40*u,top+(free-h)/2-40*u*sy,w+80*u,h+80*u*sy)};
+  let u=(W-2*pad)/946,sy=phone?1:clamp(free/(LH*u),.82,1.14);if(LH*u*sy>free)u=free/(LH*sy);const w=946*u,h=LH*u*sy;x.drawImage(i,(W-w)/2-40*u,top+(free-h)/2-40*u*sy,w+80*u,h+80*u*sy)};
 const white=pic('white'),hero=swap($('#logo'),{mask:white.draw,pics:[white,...['leaves','ice','stone','balloon','fur'].map(pic)],font:w=>w<821?7.5:clamp(w/92,12,20),rest:5});white.load(()=>hero.size());
 /* "Contact us" is written in code once, the first time you get there, and then it stays. */
 const ask=$('#ask'),words=x=>{const s=getComputedStyle(ask),b=$('#code').getBoundingClientRect(),q=ask.getBoundingClientRect();x.font=`${s.fontWeight} ${s.fontSize} "Schibsted Grotesk",system-ui,sans-serif`;x.letterSpacing=s.letterSpacing;x.fillStyle='#f4f2ed';const k=x.measureText(ask.textContent);x.fillText(ask.textContent,q.left-b.left,q.top-b.top+(q.height-k.fontBoundingBoxAscent-k.fontBoundingBoxDescent)/2+k.fontBoundingBoxAscent)},yes=()=>true;
