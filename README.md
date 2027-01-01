@@ -22,14 +22,22 @@ Add the name to the address and the page says hi to it:
 
 `https://levigonsales0.github.io/my-portfolio/?for=Hill%20Street%20Roofing`
 
+## What each example shows
+
+One idea each, on one screen, with almost no text.
+
+- `homes/`: a builder. You travel through three houses, going in and out of their windows.
+- `hotel/`: a hotel that is one window. The shutters close and open on another room; our own calendar and a booking window.
+- `lamp/`: a store with one lamp. You lift the lid with your finger and the page lights up.
+
 ## Photos
 
-Free photos from Unsplash.
+Free photos from Unsplash, used now or in earlier versions of these pages.
 
-- Home builder: Woody Kelly, Clay Banks, Karsten Winegeart, juan verdaguer aguerrebehere, Sayless studios, Avel Chuklanov, Samuel Cruz and Brad Chapman.
-- Hotel: Craig Melville, Chris Leipelt, Ganapathy Kumar, ashok acharya, Erim Berk Benli, Clay Banks, Andreas Conrad FrontRowSociety and Natacha Missakian.
+- Home builder: Woody Kelly, Clay Banks, Karsten Winegeart, juan verdaguer aguerrebehere and, by their Unsplash names, @francotheshooter, @render_innovate3d, @lucaskphoto, @its__strange__, @natejohnston and @floschmaezz.
+- Hotel: Craig Melville, Chris Leipelt, Ganapathy Kumar, ashok acharya, Clay Banks, Andreas Conrad FrontRowSociety, Natacha Missakian and, by their Unsplash names, @johnnyho_ho, @awnhien and @laurenmacneish.
 - Jolibra page: Aditya Visave, Andy Vult, Chris Lawton, Clem Onojeghuo, Dan Meyers, Dev Bhattacharjee, Federica Galli, Harshit Solanki, Julius Yls, Kyle Bushnell, Lucas van Oort, Mario Mendez, Maxime Doré, Mick Haupt, Mohammed Omar Rashid, neil macc, Nicole Velasquez, Nikolay Loubet, Nikolett Emmert, Pawel Czerwinski, Rod Long, Seiji Seiji, Silas Baisch, Soumya Banerjee, Steven Russell, tayla maurici, Taylor Wright, Thom Milkovic, Vincent Branciforti and Yang.
 
 ## After a change
 
-Raise the number in `?v=` in `index.html`, so phones that already visited the page load the new files.
+Raise the number in `?v=` in `index.html`, `hotel/index.html` and `lamp/index.html`, so phones that already visited the page load the new files.

@@ -1,11 +1,17 @@
 /* The lamp opening, used by the front page and by lamp/. The pictures are renders of our own
    3D model; between two of them the canvas blends, so the lid moves without steps. When it stops, it stops on a whole picture. */
-const lidd=(cv,base)=>{const c=cv.getContext('2d'),sets={w:24,p:16};let set='',L=[],v=0,want=0,run=0,last=0,rest=0;
-const load=()=>{const s=cv.clientWidth<cv.clientHeight*.8?'p':'w';if(s===set)return;set=s;L=Array.from({length:sets[s]},(_,i)=>{const m=new Image();m.src=`${base}${s}${String(i).padStart(2,'0')}.webp`;m.onload=()=>paint();return m})};
+const lidd=(cv,base,spot)=>{const c=cv.getContext('2d'),sets={w:24,p:16};let set='',L=[],v=0,want=0,run=0,last=0,rest=0;
+const load=()=>{const s=!spot&&cv.clientWidth<cv.clientHeight*.8?'p':'w';if(s===set)return;set=s;L=Array.from({length:sets[s]},(_,i)=>{const m=new Image();m.src=`${base}${s}${String(i).padStart(2,'0')}.webp`;m.onload=()=>paint();return m})};
 const ok=m=>m&&m.complete&&m.naturalWidth,near=i=>{for(let d=0;d<L.length;d++){if(ok(L[i-d]))return L[i-d];if(ok(L[i+d]))return L[i+d]}};
-const put=(m,a)=>{const k=Math.max(cv.width/m.naturalWidth,cv.height/m.naturalHeight),w=m.naturalWidth*k,h=m.naturalHeight*k;c.globalAlpha=a;c.drawImage(m,(cv.width-w)/2,(cv.height-h)*.5,w,h)};
+/* With a spot (where the lamp goes and how tall it is), the edges of the picture continue as plain color. */
+const side=(m,k,sx,sy,sw,sh,w,h)=>{m.side??={};if(!m.side[k]){const o=m.side[k]=document.createElement('canvas'),x=o.getContext('2d');o.width=w;o.height=h;x.imageSmoothingQuality='high';x.drawImage(m,sx,sy,sw,sh,0,0,w,h)}return m.side[k]};
+const fade=(m,k,w,h,x0,y0,x1,y1)=>{if(!m.side[k+k]){const o=m.side[k+k]=document.createElement('canvas'),x=o.getContext('2d');o.width=w;o.height=h;x.drawImage(m.side[k],0,0,w,h);const g=x.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'#000');g.addColorStop(.5,'#0006');g.addColorStop(1,'#0000');x.globalCompositeOperation='destination-in';x.fillStyle=g;x.fillRect(0,0,w,h)}return m.side[k+k]};
+const at=(m,a)=>{const W=cv.width,H=cv.height,s=spot(W,H),mw=m.naturalWidth,mh=m.naturalHeight,k=s.h*H/(.67*mh),w=mw*k,h=mh*k,x=s.x*W-w/2,y=s.y*H-h*.505;c.globalAlpha=a;c.imageSmoothingQuality='high';
+  if(y>0)c.drawImage(side(m,'t',0,0,mw,30,12,1),x,0,w,y+2);if(y+h<H)c.drawImage(side(m,'b',0,mh-30,mw,30,12,1),x,y+h-2,w,H-y-h+2);if(x>0)c.drawImage(side(m,'l',0,0,30,mh,1,12),0,y,x+2,h);if(x+w<W)c.drawImage(side(m,'r',mw-30,0,30,mh,1,12),x+w-2,y,W-x-w+2,h);c.drawImage(m,x,y,w,h);const e=h*.14,n=w*.12;
+  if(y>0)c.drawImage(fade(m,'t',12,48,0,0,0,48),x,y,w,e);if(y+h<H)c.drawImage(fade(m,'b',12,48,0,48,0,0),x,y+h-e,w,e);if(x>0)c.drawImage(fade(m,'l',48,12,0,0,48,0),x,y,n,h);if(x+w<W)c.drawImage(fade(m,'r',48,12,48,0,0,0),x+w-n,y,n,h)};
+const put=(m,a)=>{if(spot)return at(m,a);const k=Math.max(cv.width/m.naturalWidth,cv.height/m.naturalHeight),w=m.naturalWidth*k,h=m.naturalHeight*k;c.globalAlpha=a;c.drawImage(m,(cv.width-w)/2,(cv.height-h)*.5,w,h)};
 const paint=()=>{const f=v*(L.length-1),i=Math.min(L.length-1,Math.floor(f)),a=near(i),b=L[i+1];if(!a)return;put(a,1);if(f>i&&ok(b)&&a===L[i])put(b,f-i)};
 const size=()=>{const d=Math.min(devicePixelRatio||1,1.5),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(!w||(cv.width===w&&cv.height===h))return;cv.width=w;cv.height=h;if(set)load();paint()};
-const go=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;v+=(want-v)*(1-Math.exp(-dt*7));if(Math.abs(want-v)<.0008){v=want;run=0}else run=requestAnimationFrame(go);paint()};
+const go=now=>{const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;v+=(want-v)*(1-Math.exp(-dt*7));if(Math.abs(want-v)<.0008){v=want;run=0}else run=requestAnimationFrame(go);paint()};
 new ResizeObserver(size).observe(cv);size();
 return{load(){size();load()},to(n,now){const was=want;want=Math.max(0,Math.min(1,n));if(was!==want||now){clearTimeout(rest);rest=setTimeout(()=>{want=Math.round(want*(L.length-1))/(L.length-1);if(!run&&v!==want){last=performance.now();run=requestAnimationFrame(go)}},140)}if(now){v=want;paint()}else if(!run&&v!==want){last=performance.now();run=requestAnimationFrame(go)}},get at(){return v}}};
