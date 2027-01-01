@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jolib · Website design and development</title>
+<meta name="description" content="We design and build websites.">
+<meta property="og:title" content="Jolib · Website design and development">
+<meta property="og:description" content="We design and build websites.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://levigonsales0.github.io/my-portfolio/">
+<meta property="og:image" content="https://levigonsales0.github.io/my-portfolio/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="logo/white-w.webp" media="(min-width:821px)">
+<link rel="preload" as="image" href="logo/white-p.webp" media="(max-width:820px)">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header id="head">
+  <a class="btn" href="#contact">Contact us</a>
+</header>
+
+<main>
+  <section id="top">
+    <canvas id="logo" role="img" aria-label="Jolib"></canvas>
+    <h1><span id="hi" hidden></span>We design and build&nbsp;websites.</h1>
+    <a class="go" href="#work">All work <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+  </section>
+
+  <section id="work">
+    <div class="ttl"><h2>All work</h2><p>Three example websites for invented companies, and one real app.</p></div>
+    <div class="grid">
+      <a class="tile" id="homes" href="homes/"><div class="pic" style="--bg:#0d1a22"><img crossorigin="anonymous" src="https://images.unsplash.com/photo-1645596352869-1261b91bf853?w=1400&amp;q=78&amp;auto=format" alt="A wooden house at dusk, seen through a window with rain"><canvas></canvas></div><h3>Alder Row</h3><span>Home builder</span><p>A website where clients choose the size of their house and see the plan and the price.</p></a>
+      <a class="tile" id="hotel" href="hotel/"><div class="pic" style="--bg:#16302f"><img src="https://images.unsplash.com/photo-1591164115502-09f4edf9f005?w=1400&amp;q=78&amp;auto=format" alt="Green shutters that open onto cliffs over the sea" loading="lazy"><i></i></div><h3>The Merrow</h3><span>Hotel</span><p>A website where guests pick their dates, compare rooms and book.</p></a>
+      <a class="tile" id="store" href="lamp/"><div class="pic" style="--bg:#3a1c12"><canvas role="img" aria-label="A clay lamp that turns on when its lid goes up"></canvas></div><h3>Lidd</h3><span>Online store</span><p>A store for one lamp, with its colors, a bag and a checkout.</p></a>
+      <a class="tile" id="jolibra" href="jolibra/"><div class="pic" id="wall" role="img" aria-label="A wall of photos that regroups by color"></div><h3>Jolibra</h3><span>Our own app, online now</span><p>A website and an Android app to share photos and find them by color.</p></a>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <canvas id="code" aria-hidden="true"></canvas>
+  <h2 id="ask">Contact us</h2>
+  <p class="mail"><a id="mail" href="mailto:levigonsales0@gmail.com?subject=A%20website">levigonsales0@gmail.com</a><button class="btn" id="copy" type="button">Copy</button></p>
+</footer>
+<script src="code.js" defer></script>
+<script src="rain.js" defer></script>
+<script src="shutters.js" defer></script>
+<script src="lamp/lamp.js" defer></script>
+<script src="scenes.js" defer></script>
+<script src="main.js" defer></script>
+</body>
+</html>
