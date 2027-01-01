@@ -17,6 +17,11 @@ const view=new IntersectionObserver(es=>es.forEach(e=>{const b=tiles.find(b=>b.e
 tiles.forEach(b=>{near.observe(b.el);view.observe(b.el.querySelector('.pic'));b.el.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||calm)return;hover=b;if(b.turn&&b.el.id!=='store'&&performance.now()>(b.busy||0)){b.busy=performance.now()+b.ms;b.turn()}});b.el.addEventListener('pointerleave',()=>{hover=null;next=performance.now()+1600})});
 if(!calm)setInterval(()=>{const n=performance.now();if(hover||n<next||document.hidden)return;const l=tiles.filter(b=>b.turn&&inside.has(b)&&n>(b.busy||0));if(!l.length)return;const b=l[who++%l.length];b.busy=n+b.ms;next=n+b.ms+500;b.turn()},300);
 
+/* The note under the work: a messy sentence that puts itself in order when you reach it. */
+const note=$('#note');if(!calm){const p=note.querySelector('p'),t=p.textContent.split(' '),M=[[3,9,-14],[9,3,11],[-4,17,-8],[6,7,16],[2,18,9],[7,4,-17],[-3,13,13],[8,20,-11],[3,6,18],[6,15,-15],[-4,5,8],[9,11,-12],[-6,16,14]];
+  p.replaceChildren(...t.flatMap((w,i)=>{const b=document.createElement('b'),[x,y,r]=M[i%M.length];b.textContent=w;b.style.cssText=`--i:${i};--x:${x}vw;--y:${y}vh;--r:${r}deg`;return i?[' ',b]:[b]}));note.classList.add('mess');
+  const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){o.disconnect();setTimeout(()=>note.classList.remove('mess'),350)}},{threshold:.55});o.observe(note)}
+
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();$(a.hash).scrollIntoView({behavior:calm?'instant':'smooth'});history.replaceState(null,'',a.hash==='#top'?location.pathname+location.search:a.hash)});
 
 /* A link made for one business: ?for=Hill%20Street%20Roofing */

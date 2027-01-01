@@ -7,7 +7,7 @@ One page: the logo, which changes of material, the four pieces of work in boxes,
 Plain HTML, CSS and JavaScript, no libraries and no build step: serve the folder and open it.
 
 - `index.html`, `style.css`: the page.
-- `main.js`: the logo, the boxes and the links.
+- `main.js`: the logo, the boxes, the note and the links.
 - `scenes.js`: what moves inside each box.
 - `code.js`: how one picture turns into the next one through a "Hello, world!".
 - `logo/`: the logo in white, leaves, ice, stone, a balloon and fur. They are our own 3D models, rendered with Blender: `-wide` for computers, `-phone`, smaller, for phones.
