@@ -20,7 +20,7 @@ el.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||calm)return;id
 const T=P.map((id,i)=>{const e=document.createElement('div'),m=new Image();e.className='ph';m.alt='';m.decoding='async';e.append(m);wall.append(e);return{e,m,id,c:i/4|0,i,x:0,y:0,w:10,h:10,vx:0,vy:0,vw:0,vh:0}}),order=P.map((_,i)=>i).sort((a,b)=>a*13%32-b*13%32);
 let pick=-1,on=false,moving=0,last=0,t=0,ready=false;
 const place=()=>{const W=wall.clientWidth,H=wall.clientHeight,g=W<480?4:W<760?6:8,tall=W<H;if(!W)return;
-  if(pick<0){const n=tall?4:8,rows=Math.ceil(32/n),cw=(W+g)/n,col=Array.from({length:n},(_,k)=>-(k*53%5)/5*H/rows*.55-g);order.forEach((i,k)=>{const q=T[i],c=k%n,h=(H*1.4+g)/rows*(.78+((k*29)%7)/15);Object.assign(q,{tx:c*cw,ty:col[c],tw:cw-g,th:h-g,z:1});col[c]+=h})}
+  if(pick<0){const n=tall?4:W<330?5:8,rows=Math.ceil(32/n),cw=(W+g)/n,col=Array.from({length:n},(_,k)=>-(k*53%5)/5*H/rows*.55-g);order.forEach((i,k)=>{const q=T[i],c=k%n,h=(H*(n===5?1.75:1.4)+g)/rows*(.78+((k*29)%7)/15);Object.assign(q,{tx:c*cw,ty:col[c],tw:cw-g,th:h-g,z:1});col[c]+=h})}
   else{const B=tall?[[0,0,1,.36],[0,.36,.5,.28],[.5,.36,.5,.28],[0,.64,1,.36]]:pick%2?[[0,0,.42,.56],[.42,0,.58,.56],[0,.56,.64,.44],[.64,.56,.36,.44]]:[[0,0,.6,.5],[.6,0,.4,.62],[0,.5,.6,.5],[.6,.62,.4,.38]];
     for(const q of T){if(q.c===pick){const[x,y,w,h]=B[q.i%4];Object.assign(q,{tx:x*(W+g),ty:y*(H+g),tw:w*(W+g)-g,th:h*(H+g)-g,z:2})}else Object.assign(q,{tx:q.c<pick?-W*.35:W*1.1,tw:W*.22,th:H*.3,z:1})}}
   if(!ready||calm){ready=true;for(const q of T)Object.assign(q,{x:q.tx,y:q.ty,w:q.tw,h:q.th})}

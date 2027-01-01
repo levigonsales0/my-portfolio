@@ -10,7 +10,7 @@ Plain HTML, CSS and JavaScript, no libraries and no build step: serve the folder
 - `main.js`: the logo, the boxes and the links.
 - `scenes.js`: what moves inside each box.
 - `code.js`: how one picture turns into the next one through a "Hello, world!".
-- `logo/`: the logo in white, leaves, ice, stone, a balloon and fur. They are our own 3D models, rendered with Blender: `-w` for computers, `-p` for phones.
+- `logo/`: the logo in white, leaves, ice, stone, a balloon and fur. They are our own 3D models, rendered with Blender: `-w` for computers, `-p`, smaller, for phones.
 - `homes/`, `hotel/`, `lamp/`: three example sites for businesses that don't exist. `rain.js`, `shutters.js` and `lamp/lamp.js` are their moving parts, shared with the front page.
 - `lamp/f/`: the lamp. It's our own 3D model, rendered with Blender.
 - `jolibra/`: how Jolibra works. Jolibra is real: [jolibra.com](https://jolibra.com).
